@@ -9,8 +9,8 @@
 
 Summary:	The PySide project provides LGPL-licensed Python bindings for Qt6
 Name:		pyside6
-Version:	6.11.2%{?gitdate:~%{gitdate}}
-Release:	4
+Version:	6.12.0%{?gitdate:~%{gitdate}}
+Release:	1
 License:	LGPLv2+
 Group:		Development/KDE and Qt
 Url:		https://wiki.qt.io/Qt_for_Python
@@ -27,7 +27,7 @@ Source100:	%{name}.rpmlintrc
 #Patch0:		pyside-qt-6.7.0-rc.patch
 # Qt 6.12 made QXmlStreamEntityResolver::resolveEntity() final. It is an
 # unused vtable slot (Q_UNIMPLEMENTED). Upstream dev dropped the override.
-Patch0:		pyside6-qt612-resolveEntity-final.patch
+#Patch0:		pyside6-qt612-resolveEntity-final.patch
 BuildRequires:	clang-devel
 BuildRequires:	cmake(MLIR)
 BuildRequires:	llvm-devel
@@ -243,7 +243,8 @@ PySide core module.
 %{py_platsitedir}/PySide6/QtDBus.pyi
 %{py_platsitedir}/PySide6/QtAsyncio
 %{py_platsitedir}/PySide6-*.*-info/
-
+%{py_platsitedir}/PySide6/support/auto_property_helper.py
+%{py_platsitedir}/PySide6/support/qml_component_helper.py
 #------------------------------------------------------------------------------
 %package graphs
 Summary:	PySide Graphs module
@@ -686,7 +687,8 @@ PySide qml module.
 %{py_platsitedir}/PySide6/QtQuick3D.pyi
 %{py_platsitedir}/PySide6/QtQuickControls2.pyi
 %{py_platsitedir}/PySide6/QtQuickWidgets.pyi
-
+%{py_platsitedir}/PySide6/QtQmlFeatures.cpython-315-x86_64-linux-gnu.so
+%{py_platsitedir}/PySide6/QtQmlFeatures.pyi
 #------------------------------------------------------------------------------
 
 %package quick
@@ -933,6 +935,11 @@ CMAKE_BUILD_DIR=rpm.build
     -DSKIP_MODULES=CanvasPainter
 
 # The cmake macro cds into rpm.build; return to the extracted source tree
+
+# This is the most awful hack but I cannot find a way to append this directory to the includes search path in any other way. 
+#I'm sure it can be done but I don't know cmake well enough to find it. itchka
+
+sed -i -e 's/\-isystem \/usr\/lib64\/qt6\/include\/QtNetwork$/& -isystem \/usr\/lib64\/qt6\/include\/QtWebSockets/g' build.ninja
 cd ..
 /usr/bin/ninja -C rpm.build -j${RPM_BUILD_NCPUS}
 
@@ -964,7 +971,7 @@ fi
 CMAKE_BUILD_DIR=rpm.build
 cp $CMAKE_BUILD_DIR/sources/shiboken6/shibokenmodule/{*.py,*.txt} sources/shiboken6/shibokenmodule/
 cp $CMAKE_BUILD_DIR/sources/pyside6/PySide6/*.py sources/pyside6/PySide6/
-python setup.py --qtpaths=/usr/lib64/qt6/bin/qtpaths install_scripts --install-dir=%{buildroot}%{_bindir}
+python setup.py --qt-host-path=/usr/lib64/qt6/ --qtpaths=/usr/lib64/qt6/bin/qtpaths6  install_scripts --install-dir=%{buildroot}%{_bindir}
 for name in PySide6 shiboken6 shiboken6_generator; do
   mkdir -p %{buildroot}%{py_platsitedir}/$name-%{version}-py%{pyver}.egg-info
   cp -p $name.egg-info/{PKG-INFO,top_level.txt} \
@@ -1000,3 +1007,5 @@ sed -i 's#^includedir=.*#includedir=%{_includedir}/shiboken6#' %{buildroot}%{_li
 sed -i 's#^includedir=.*#includedir=%{_includedir}/PySide6#' %{buildroot}%{_libdir}/pkgconfig/pyside6.pc
 
 rm -rf %{buildroot}/bootstrap
+rm -rf %{buildroot}/%{_bindir}/ios_deploy.py
+rm -rf %{buildroot}/%{_bindir}/requirements-ios.txt
