@@ -74,8 +74,10 @@ BuildRequires:	cmake(Qt6Quick3DHelpers)
 BuildRequires:	cmake(Qt6Quick3DIblBaker)
 BuildRequires:	cmake(Qt6Quick3DParticles)
 BuildRequires:	cmake(Qt6Quick3DParticleEffects)
+BuildRequires:	cmake(Qt6Quick3DRuntimeRender)
 BuildRequires:	cmake(Qt6QuickControls2)
 BuildRequires:	cmake(Qt6QuickWidgets)
+BuildRequires:	cmake(Qt6QuickShapes)
 BuildRequires:	cmake(Qt6QuickTest)
 BuildRequires:	cmake(Qt6RemoteObjects)
 BuildRequires:	cmake(Qt6Scxml)
@@ -937,7 +939,7 @@ CMAKE_BUILD_DIR=rpm.build
 # The cmake macro cds into rpm.build; return to the extracted source tree
 
 # This is the most awful hack but I cannot find a way to append this directory to the includes search path in any other way. 
-#I'm sure it can be done but I don't know cmake well enough to find it. itchka
+# I'm sure it can be done but I don't know cmake well enough to find it. itchka
 
 sed -i -e 's/\-isystem \/usr\/lib64\/qt6\/include\/QtNetwork$/& -isystem \/usr\/lib64\/qt6\/include\/QtWebSockets/g' build.ninja
 cd ..
