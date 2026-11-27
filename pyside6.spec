@@ -144,6 +144,8 @@ BuildRequires:	qt6-qttools-designer
 BuildRequires:	qt6-qttools-assistant
 BuildRequires:	qt6-qtbase-examples
 BuildRequires:	cmake(libxml2)
+BuildRequires:	cmake(zstd)
+BuildRequires:	vulkan-devel
 # FIXME for some reason, if there's a previous version
 # installed, it gets used instead of building the correct
 # version.
@@ -178,6 +180,7 @@ Requires:	pyside6-texttospeech
 Requires:	pyside6-webchannel
 Requires:	pyside6-websockets
 Requires:	pyside6-widgets
+Requires:	pyside6-graphs
 # cmake files act up when running into obsolete-ish Qt5Declarative
 BuildConflicts:	pkgconfig(Qt6Declarative)
 BuildRequires:	cmake ninja
