@@ -125,7 +125,7 @@ BuildRequires:	cmake(Qt6StateMachineQml)
 BuildRequires:	cmake(Qt6QVirtualKeyboardPlugin)
 BuildRequires:	cmake(Qt6DmaBufServerBufferPlugin)
 BuildRequires:	cmake(Qt6DmaBufServerBufferIntegrationPlugin)
-#BuildRequires:	cmake(Qt6QWaylandEglPlatformIntegrationPlugin)
+BuildRequires:	cmake(Qt6QWaylandEglPlatformIntegrationPlugin)
 BuildRequires:	cmake(Qt6WaylandEglCompositorHwIntegrationPrivate)
 BuildRequires:	cmake(Qt6DmaBufServerBufferPlugin)
 BuildRequires:	cmake(Qt6QWebEngineWebViewPlugin)
@@ -146,6 +146,7 @@ BuildRequires:	qt6-qtbase-examples
 BuildRequires:	cmake(libxml2)
 BuildRequires:	cmake(zstd)
 BuildRequires:	vulkan-devel
+BuildRequires:	graphviz
 # FIXME for some reason, if there's a previous version
 # installed, it gets used instead of building the correct
 # version.
