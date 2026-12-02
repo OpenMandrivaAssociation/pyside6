@@ -71,8 +71,7 @@ BuildRequires:	cmake(Qt6PrintSupport)
 BuildRequires:	cmake(Qt6QmlCore)
 BuildRequires:	cmake(Qt6Qml)
 BuildRequires:	cmake(Qt6Quick)
-
-BuildRequires:	cmake(Qt6Quick3D)#
+BuildRequires:	cmake(Qt6Quick3D)
 BuildRequires:	cmake(Qt63DQuickScene2D)
 BuildRequires:	cmake(Qt6Quick3DAssetImport)
 BuildRequires:	cmake(Qt6Quick3DEffects)
