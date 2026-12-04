@@ -85,6 +85,8 @@ BuildRequires:	cmake(Qt6QuickShapes)
 BuildRequires:	cmake(Qt6QuickTest)
 BuildRequires:	cmake(Qt6Graphs)
 BuildRequires:	cmake(Qt6GraphsWidgets)
+# Qt6Graphs 6.12 requires Graphs2DImpl. Graphs-devel does not pull it in.
+BuildRequires:	cmake(Qt6Graphs2DImpl)
 BuildRequires:	cmake(Qt6RemoteObjects)
 BuildRequires:	cmake(Qt6Scxml)
 BuildRequires:	cmake(Qt6Sensors)
@@ -707,7 +709,7 @@ PySide qml module.
 %{py_platsitedir}/PySide6/QtQuick3D.pyi
 %{py_platsitedir}/PySide6/QtQuickControls2.pyi
 %{py_platsitedir}/PySide6/QtQuickWidgets.pyi
-%{py_platsitedir}/PySide6/QtQmlFeatures.cpython-315-x86_64-linux-gnu.so
+%{py_platsitedir}/PySide6/QtQmlFeatures.*.so
 %{py_platsitedir}/PySide6/QtQmlFeatures.pyi
 #------------------------------------------------------------------------------
 
